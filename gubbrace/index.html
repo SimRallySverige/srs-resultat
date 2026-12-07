@@ -61,10 +61,6 @@
 </nav>
 
 
-      <div class="navRight navDesktopOnly">
-        <span class="countdown__dot" aria-hidden="true"></span>
-        <span id="countdown2" class="countdown"></span>
-      </div>
 
     <button
       type="button"
@@ -119,70 +115,13 @@
 
 </header>
 
-<script>
-  var countDownDate = new Date("2026-12-07T13:58:13.609Z").getTime();
-  var updateCountdown = function() {
-    var now = new Date().getTime();
-    var distance = countDownDate - now;
-
-    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    var text = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
-
-    var c1 = document.getElementById("countdown");
-    var c2 = document.getElementById("countdown2");
-
-    // The homepage hero splits the same countdown into labelled units.
-    var clockUnits = {
-      homeClockDays: days,
-      homeClockHours: hours,
-      homeClockMinutes: minutes,
-      homeClockSeconds: seconds
-    };
-    var setClock = function(ended) {
-      Object.keys(clockUnits).forEach(function(id) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        var value = ended ? 0 : clockUnits[id];
-        el.innerHTML = id === "homeClockDays" ? value : ("0" + value).slice(-2);
-      });
-      var label = document.getElementById("homeClockLabel");
-      if (label && ended) label.innerHTML = "Tävlingen avslutad";
-    };
-
-    if (distance < 0) {
-      clearInterval(x);
-      if (c1) c1.innerHTML = "Event Ended";
-      if (c2) c2.innerHTML = "Event Ended";
-      setClock(true);
-      return false;
-    }
-    if (c1) c1.innerHTML = text;
-    if (c2) c2.innerHTML = text;
-    setClock(false);
-    return true;
-  };
-  var x;
-  if (updateCountdown()) x = setInterval(updateCountdown, 1000);
-  // This runs in the head, before the homepage hero exists, so the split
-  // clock is filled again as soon as the body has parsed rather than
-  // showing placeholders until the first tick.
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function() {
-      updateCountdown();
-    });
-  }
-</script>
 
   <div class="container home">
-  <section class="home-hero home-hero--live">
+  <section class="home-hero home-hero--complete">
     <div class="home-hero__body">
       <div class="home-hero__eyebrow">
-        <span class="home-hero__dot" aria-hidden="true"></span>
-        <span>Pågående tävling · tävling 4 av 4</span>
+        
+        <span>Säsongen avslutad · tävling 4 av 4</span>
       </div>
       <h1 class="home-hero__title">
         <span class="home-hero__title-line"><img class="home-hero__title-flag" src="./assets/country-flags/swe.png" alt="swe" />Sweden</span>
@@ -190,27 +129,6 @@
       <div class="home-hero__actions">
         <a class="home-btn home-btn--primary" href="./srsgubbrace-3-driver-results.html">Visa resultat</a>
         <a class="home-btn" href="./srsgubbrace-driver-standings.html">Visa ställning</a>
-      </div>
-    </div>
-    <div class="home-clock">
-      <div class="home-clock__label" id="homeClockLabel">Stänger om</div>
-      <div class="home-clock__units">
-        <div class="home-clock__unit">
-          <span class="home-clock__value" id="homeClockDays">–</span>
-          <span class="home-clock__unit-label">Dagar</span>
-        </div>
-        <div class="home-clock__unit">
-          <span class="home-clock__value" id="homeClockHours">–</span>
-          <span class="home-clock__unit-label">Timmar</span>
-        </div>
-        <div class="home-clock__unit">
-          <span class="home-clock__value" id="homeClockMinutes">–</span>
-          <span class="home-clock__unit-label">Min</span>
-        </div>
-        <div class="home-clock__unit">
-          <span class="home-clock__value" id="homeClockSeconds">–</span>
-          <span class="home-clock__unit-label">Sek</span>
-        </div>
       </div>
     </div>
   </section>
@@ -223,7 +141,7 @@
           
         </h2>
         <span class="home-card__meta">
-          1 tävling kvar · 30 poäng max per deltävling
+          0 tävlingar kvar · 30 poäng max per deltävling
         </span>
       </header>
       <div class="battle__grid">
@@ -256,7 +174,7 @@
         </div>
       </div>
       <footer class="battle__foot">
-        <span>30 poäng kvar att ta</span>
+        <span>0 poäng kvar att ta</span>
         <a class="home-link" href="./srsgubbrace-driver-standings.html">Visa ställning →</a>
       </footer>
     </section>
@@ -270,7 +188,7 @@
       <dl class="stat-list">
         <div class="stat-row">
           <dt>Deltävlingar</dt>
-          <dd>3 / 4</dd>
+          <dd>4 / 4</dd>
         </div>
         <div class="stat-row">
           <dt>Förare i cupen</dt>
@@ -282,7 +200,7 @@
         </div>
         <div class="stat-row">
           <dt>DNF hittills</dt>
-          <dd>23</dd>
+          <dd>28</dd>
         </div>
         <div class="stat-row">
           <dt>Genomsnittligt antal deltagare</dt>
@@ -329,12 +247,13 @@
         <div class="round-card__name">Latvia</div>
         <div class="round-card__winner">Vinnare: haguan</div>
       </a>
-      <a class="round-card round-card--live" href="./srsgubbrace-3-driver-results.html">
+      <a class="round-card round-card--done" href="./srsgubbrace-3-driver-results.html">
         <div class="round-card__top">
           <span class="round-card__round">R4</span>
-          <span class="round-card__badge">Pågår</span>
+          <span class="round-card__badge">Klar</span>
         </div>
         <div class="round-card__name">Sweden</div>
+        <div class="round-card__winner">Vinnare: haguan</div>
       </a>
     </div>
   </section>
@@ -345,6 +264,21 @@
         <h2 class="home-card__title">Senaste vinnare</h2>
       </header>
       <div class="home-card__body">
+        <div class="recap">
+          <div class="recap__head">
+            <span class="recap__event">Sweden</span>
+            
+          </div>
+          <div class="recap__winner">
+            <img src="./assets/country-flags/swe.png" class="img-sm" alt="swe" />
+            <span class="recap__name">haguan</span>
+            <span class="recap__margin">vann med +00:00:01.095</span>
+          </div>
+          <div class="recap__foot">
+            <span>43 deltagare</span>
+            <a class="home-link" href="./srsgubbrace-3-driver-results.html">Visa resultat →</a>
+          </div>
+        </div>
         <div class="recap">
           <div class="recap__head">
             <span class="recap__event">Latvia</span>
@@ -375,21 +309,6 @@
             <a class="home-link" href="./srsgubbrace-1-driver-results.html">Visa resultat →</a>
           </div>
         </div>
-        <div class="recap">
-          <div class="recap__head">
-            <span class="recap__event">Finland</span>
-            
-          </div>
-          <div class="recap__winner">
-            <img src="./assets/country-flags/swe.png" class="img-sm" alt="swe" />
-            <span class="recap__name">Clyforce</span>
-            <span class="recap__margin">vann med +00:00:11.494</span>
-          </div>
-          <div class="recap__foot">
-            <span>43 deltagare</span>
-            <a class="home-link" href="./srsgubbrace-0-driver-results.html">Visa resultat →</a>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -401,29 +320,15 @@
         <div class="streak">
           <div class="streak__driver">
             <img src="./assets/country-flags/swe.png" class="img-sm" alt="swe" />
-            <span class="streak__name">Olsson1964byn</span>
-            
-          </div>
-          <div class="streak__stats">
-            1 seger · 3 pallplatser senaste 3 tävlingarna
-          </div>
-          <div class="streak__recent">
-            Senaste placeringar:
-            <span class="streak__finish">2</span><span class="streak__finish">1</span><span class="streak__finish">2</span>
-          </div>
-        </div>
-        <div class="streak">
-          <div class="streak__driver">
-            <img src="./assets/country-flags/swe.png" class="img-sm" alt="swe" />
             <span class="streak__name">haguan</span>
             
           </div>
           <div class="streak__stats">
-            1 seger · 3 pallplatser senaste 3 tävlingarna
+            2 segrar · 3 pallplatser senaste 3 tävlingarna
           </div>
           <div class="streak__recent">
             Senaste placeringar:
-            <span class="streak__finish">3</span><span class="streak__finish">2</span><span class="streak__finish">1</span>
+            <span class="streak__finish">2</span><span class="streak__finish">1</span><span class="streak__finish">1</span>
           </div>
         </div>
       </div>

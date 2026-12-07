@@ -61,10 +61,6 @@
 </nav>
 
 
-      <div class="navRight navDesktopOnly">
-        <span class="countdown__dot" aria-hidden="true"></span>
-        <span id="countdown2" class="countdown"></span>
-      </div>
 
     <button
       type="button"
@@ -119,63 +115,6 @@
 
 </header>
 
-<script>
-  var countDownDate = new Date("2026-12-07T13:58:13.609Z").getTime();
-  var updateCountdown = function() {
-    var now = new Date().getTime();
-    var distance = countDownDate - now;
-
-    var days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    var minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    var seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    var text = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
-
-    var c1 = document.getElementById("countdown");
-    var c2 = document.getElementById("countdown2");
-
-    // The homepage hero splits the same countdown into labelled units.
-    var clockUnits = {
-      homeClockDays: days,
-      homeClockHours: hours,
-      homeClockMinutes: minutes,
-      homeClockSeconds: seconds
-    };
-    var setClock = function(ended) {
-      Object.keys(clockUnits).forEach(function(id) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        var value = ended ? 0 : clockUnits[id];
-        el.innerHTML = id === "homeClockDays" ? value : ("0" + value).slice(-2);
-      });
-      var label = document.getElementById("homeClockLabel");
-      if (label && ended) label.innerHTML = "Tävlingen avslutad";
-    };
-
-    if (distance < 0) {
-      clearInterval(x);
-      if (c1) c1.innerHTML = "Event Ended";
-      if (c2) c2.innerHTML = "Event Ended";
-      setClock(true);
-      return false;
-    }
-    if (c1) c1.innerHTML = text;
-    if (c2) c2.innerHTML = text;
-    setClock(false);
-    return true;
-  };
-  var x;
-  if (updateCountdown()) x = setInterval(updateCountdown, 1000);
-  // This runs in the head, before the homepage hero exists, so the split
-  // clock is filled again as soon as the body has parsed rather than
-  // showing placeholders until the first tick.
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", function() {
-      updateCountdown();
-    });
-  }
-</script>
 
   <div class="container">
   <div class="flexContainer">
@@ -183,7 +122,7 @@
       <div class="page-heading">
         <div class="page-heading__titles">
           <div class="page-heading__eyebrow">
-            SRS GUBBRACE · 3 av 4 deltävlingar körda
+            SRS GUBBRACE · 4 av 4 deltävlingar körda
           </div>
           <h1 class="page-heading__title">Poängställning</h1>
         </div>
@@ -476,7 +415,41 @@
               <td class="td-pos">7</td>
               <td class="td-change">
                 <span class="positive">
-                  <i class="arrow up"></i>&nbsp;2
+                  <i class="arrow up"></i>&nbsp;1
+                </span>
+              </td>
+              <td class="td-nat">
+                <img src="./assets/country-flags/swe.png" class="img-sm"
+                  alt="swe" title="swe" />
+              </td>
+              <td class="td-driver text-left bold">
+                <span class="td-driver__name">Dyris_3</span>
+                <span class="td-driver__car">
+                  <img class="td-driver__car-logo" src="./assets/cars/toyota.png" alt="toyota"
+                    title="toyota" />
+                  
+                </span>
+              </td>
+              <td class="td-result is-score is-best">
+                16
+              </td>
+              <td class="td-result is-score">
+                13
+              </td>
+              <td class="td-result is-score">
+                12
+              </td>
+              <td class="td-result is-dns is-dropped" title="stryks">
+                DNS
+              </td>
+              <td class="td-points bold">41</td>
+              <td class="td-adr bold">41</td>
+            </tr>
+            <tr>
+              <td class="td-pos">8</td>
+              <td class="td-change">
+                <span class="positive">
+                  <i class="arrow up"></i>&nbsp;1
                 </span>
               </td>
               <td class="td-nat">
@@ -507,10 +480,10 @@
               <td class="td-adr bold">37</td>
             </tr>
             <tr>
-              <td class="td-pos">8</td>
+              <td class="td-pos">9</td>
               <td class="td-change">
                 <span class="negative">
-                  <i class="arrow down"></i>&nbsp;-2
+                  <i class="arrow down"></i>&nbsp;-3
                 </span>
               </td>
               <td class="td-nat">
@@ -534,17 +507,17 @@
               <td class="td-result is-score is-best">
                 20
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">36</td>
               <td class="td-adr bold">36</td>
             </tr>
             <tr>
-              <td class="td-pos">9</td>
+              <td class="td-pos">10</td>
               <td class="td-change">
                 <span class="positive">
-                  <i class="arrow up"></i>&nbsp;2
+                  <i class="arrow up"></i>&nbsp;1
                 </span>
               </td>
               <td class="td-nat">
@@ -575,9 +548,11 @@
               <td class="td-adr bold">35</td>
             </tr>
             <tr>
-              <td class="td-pos">10</td>
+              <td class="td-pos">11</td>
               <td class="td-change">
-                <span class="neutral">=</span>
+                <span class="negative">
+                  <i class="arrow down"></i>&nbsp;-1
+                </span>
               </td>
               <td class="td-nat">
                 <img src="./assets/country-flags/swe.png" class="img-sm"
@@ -605,40 +580,6 @@
               </td>
               <td class="td-points bold">32</td>
               <td class="td-adr bold">32</td>
-            </tr>
-            <tr>
-              <td class="td-pos">11</td>
-              <td class="td-change">
-                <span class="negative">
-                  <i class="arrow down"></i>&nbsp;-3
-                </span>
-              </td>
-              <td class="td-nat">
-                <img src="./assets/country-flags/swe.png" class="img-sm"
-                  alt="swe" title="swe" />
-              </td>
-              <td class="td-driver text-left bold">
-                <span class="td-driver__name">Dyris_3</span>
-                <span class="td-driver__car">
-                  <img class="td-driver__car-logo" src="./assets/cars/toyota.png" alt="toyota"
-                    title="toyota" />
-                  
-                </span>
-              </td>
-              <td class="td-result is-score is-best">
-                16
-              </td>
-              <td class="td-result is-score">
-                13
-              </td>
-              <td class="td-result is-score is-dropped" title="stryks">
-                12
-              </td>
-              <td class="td-result is-empty">
-                
-              </td>
-              <td class="td-points bold">41</td>
-              <td class="td-adr bold">29</td>
             </tr>
             <tr>
               <td class="td-pos">12</td>
@@ -675,10 +616,42 @@
               <td class="td-adr bold">29</td>
             </tr>
             <tr>
-              <td class="td-pos">13</td>
+              <td class="td-pos">12</td>
+              <td class="td-change">
+                <span class="neutral">=</span>
+              </td>
+              <td class="td-nat">
+                <img src="./assets/country-flags/swe.png" class="img-sm"
+                  alt="swe" title="swe" />
+              </td>
+              <td class="td-driver text-left bold">
+                <span class="td-driver__name">PatrikLindskog</span>
+                <span class="td-driver__car">
+                  <img class="td-driver__car-logo" src="./assets/cars/toyota.png" alt="toyota"
+                    title="toyota" />
+                  
+                </span>
+              </td>
+              <td class="td-result is-score">
+                9
+              </td>
+              <td class="td-result is-score is-best">
+                10
+              </td>
+              <td class="td-result is-score is-best">
+                10
+              </td>
+              <td class="td-result is-dns is-dropped" title="stryks">
+                DNS
+              </td>
+              <td class="td-points bold">29</td>
+              <td class="td-adr bold">29</td>
+            </tr>
+            <tr>
+              <td class="td-pos">14</td>
               <td class="td-change">
                 <span class="positive">
-                  <i class="arrow up"></i>&nbsp;13
+                  <i class="arrow up"></i>&nbsp;12
                 </span>
               </td>
               <td class="td-nat">
@@ -709,9 +682,11 @@
               <td class="td-adr bold">25</td>
             </tr>
             <tr>
-              <td class="td-pos">14</td>
+              <td class="td-pos">15</td>
               <td class="td-change">
-                <span class="neutral">=</span>
+                <span class="negative">
+                  <i class="arrow down"></i>&nbsp;-1
+                </span>
               </td>
               <td class="td-nat">
                 <img src="./assets/country-flags/swe.png" class="img-sm"
@@ -741,10 +716,10 @@
               <td class="td-adr bold">22</td>
             </tr>
             <tr>
-              <td class="td-pos">15</td>
+              <td class="td-pos">16</td>
               <td class="td-change">
                 <span class="positive">
-                  <i class="arrow up"></i>&nbsp;19
+                  <i class="arrow up"></i>&nbsp;18
                 </span>
               </td>
               <td class="td-nat">
@@ -773,40 +748,6 @@
               </td>
               <td class="td-points bold">22</td>
               <td class="td-adr bold">22</td>
-            </tr>
-            <tr>
-              <td class="td-pos">16</td>
-              <td class="td-change">
-                <span class="negative">
-                  <i class="arrow down"></i>&nbsp;-4
-                </span>
-              </td>
-              <td class="td-nat">
-                <img src="./assets/country-flags/swe.png" class="img-sm"
-                  alt="swe" title="swe" />
-              </td>
-              <td class="td-driver text-left bold">
-                <span class="td-driver__name">PatrikLindskog</span>
-                <span class="td-driver__car">
-                  <img class="td-driver__car-logo" src="./assets/cars/toyota.png" alt="toyota"
-                    title="toyota" />
-                  
-                </span>
-              </td>
-              <td class="td-result is-score is-dropped" title="stryks">
-                9
-              </td>
-              <td class="td-result is-score is-best">
-                10
-              </td>
-              <td class="td-result is-score is-best">
-                10
-              </td>
-              <td class="td-result is-empty">
-                
-              </td>
-              <td class="td-points bold">29</td>
-              <td class="td-adr bold">20</td>
             </tr>
             <tr>
               <td class="td-pos">17</td>
@@ -1040,8 +981,8 @@
               <td class="td-result is-dnf is-dropped" title="stryks">
                 DNF
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">11</td>
               <td class="td-adr bold">11</td>
@@ -1074,8 +1015,8 @@
               <td class="td-result is-dns">
                 DNS
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dnf">
+                DNF
               </td>
               <td class="td-points bold">11</td>
               <td class="td-adr bold">11</td>
@@ -1142,8 +1083,8 @@
               <td class="td-result is-dnf">
                 DNF
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">8</td>
               <td class="td-adr bold">8</td>
@@ -1176,8 +1117,8 @@
               <td class="td-result is-dns">
                 DNS
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">7</td>
               <td class="td-adr bold">7</td>
@@ -1210,8 +1151,8 @@
               <td class="td-result is-score is-best">
                 6
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">6</td>
               <td class="td-adr bold">6</td>
@@ -1244,8 +1185,8 @@
               <td class="td-result is-dns">
                 DNS
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">6</td>
               <td class="td-adr bold">6</td>
@@ -1312,8 +1253,8 @@
               <td class="td-result is-dnf">
                 DNF
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">5</td>
               <td class="td-adr bold">5</td>
@@ -1346,8 +1287,8 @@
               <td class="td-result is-dns">
                 DNS
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">5</td>
               <td class="td-adr bold">5</td>
@@ -1380,8 +1321,8 @@
               <td class="td-result is-dns">
                 DNS
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">5</td>
               <td class="td-adr bold">5</td>
@@ -1414,8 +1355,8 @@
               <td class="td-result is-score is-best">
                 5
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">5</td>
               <td class="td-adr bold">5</td>
@@ -1448,8 +1389,8 @@
               <td class="td-result is-dns">
                 DNS
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">0</td>
               <td class="td-adr bold">0</td>
@@ -1482,8 +1423,8 @@
               <td class="td-result is-dnf">
                 DNF
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dnf">
+                DNF
               </td>
               <td class="td-points bold">0</td>
               <td class="td-adr bold">0</td>
@@ -1516,8 +1457,8 @@
               <td class="td-result is-dns">
                 DNS
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">0</td>
               <td class="td-adr bold">0</td>
@@ -1550,8 +1491,8 @@
               <td class="td-result is-dns">
                 DNS
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">0</td>
               <td class="td-adr bold">0</td>
@@ -1584,8 +1525,8 @@
               <td class="td-result is-dns">
                 DNS
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">0</td>
               <td class="td-adr bold">0</td>
@@ -1618,8 +1559,8 @@
               <td class="td-result is-dnf">
                 DNF
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">0</td>
               <td class="td-adr bold">0</td>
@@ -1652,8 +1593,8 @@
               <td class="td-result is-dnf">
                 DNF
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dns">
+                DNS
               </td>
               <td class="td-points bold">0</td>
               <td class="td-adr bold">0</td>
@@ -1686,8 +1627,8 @@
               <td class="td-result is-dns">
                 DNS
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dnf">
+                DNF
               </td>
               <td class="td-points bold">0</td>
               <td class="td-adr bold">0</td>
@@ -1720,8 +1661,8 @@
               <td class="td-result is-dns">
                 DNS
               </td>
-              <td class="td-result is-empty">
-                
+              <td class="td-result is-dnf">
+                DNF
               </td>
               <td class="td-points bold">0</td>
               <td class="td-adr bold">0</td>
@@ -1730,7 +1671,7 @@
         </table>
       </div>
       <div class="text-center">
-        <p>Senast uppdaterad vid: 2026-12-07T11:40:41Z</p>
+        <p>Senast uppdaterad vid: 2026-12-07T17:32:48Z</p>
       </div>
       <div class="text-center">
         <p>*After Dropped Rounds: total points after 1 lowest scoring rounds removed</p>
